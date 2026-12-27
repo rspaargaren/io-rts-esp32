@@ -715,6 +715,10 @@ main::-webkit-scrollbar {
   position: relative;
 }
 
+.nav-btn.menu-home-link {
+  display: none;
+}
+
 .nav-btn.active {
   color: var(--amber);
 }
@@ -743,6 +747,13 @@ main::-webkit-scrollbar {
     max-width: calc(100vw - 220px);
     margin-left: calc(50vw - 190px);
     margin-right: 0;
+  }
+
+  #app:has(.home-split),
+  .app:has(.home-split) {
+    width: calc(100vw - 220px);
+    max-width: none;
+    margin-left: 220px;
   }
 
   .app-header {
@@ -790,6 +801,10 @@ main::-webkit-scrollbar {
     font-size: 13px;
   }
 
+  .nav-btn.menu-home-link {
+    display: flex;
+  }
+
   .nav-btn.active::before {
     top: 25%;
     bottom: 25%;
@@ -810,6 +825,26 @@ main::-webkit-scrollbar {
 
   .menu-pickers .hdr-btn {
     width: 100%;
+  }
+
+  main:has(.home-split) {
+    display: flex;
+    overflow: hidden;
+  }
+
+  .home-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1;
+    min-height: 0;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .home-split-panel {
+    min-width: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
 }
 

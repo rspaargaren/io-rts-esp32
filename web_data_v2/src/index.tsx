@@ -3,7 +3,7 @@ import { useEffect } from "preact/hooks";
 import { LocationProvider, Route, Router } from "preact-iso";
 
 import { Header } from "./components/Header.tsx";
-import { Footer } from "./components/Footer.tsx";
+import { MainMenu } from "./components/MainMenu.tsx";
 import { Devices } from "./pages/devices.tsx";
 import { NotFound } from "./pages/_404.tsx";
 import "./style.css";
@@ -12,6 +12,7 @@ import { Settings } from "./pages/settings";
 import { FirmwareUpdater } from "./components/FirmwareUpdater";
 import { ToastProvider } from "./components/ToastProvider";
 import { InstallBanner } from "./components/InstallBanner";
+import { Home } from "./pages/home";
 
 export function App() {
   useEffect(() => {
@@ -34,12 +35,13 @@ export function App() {
         <main>
           <Router>
             <Route path="/" component={Devices} />
+            <Route path="/home" component={Home} />
             <Route path="/log" component={Log} />
             <Route path="/settings" component={Settings} />
             <Route default component={NotFound} />
           </Router>
         </main>
-        <Footer />
+        <MainMenu />
         <InstallBanner />
       </LocationProvider>
     </ToastProvider>

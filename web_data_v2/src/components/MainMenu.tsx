@@ -13,7 +13,7 @@ function getStoredValue(key: string, fallback: string) {
   }
 }
 
-export function Footer() {
+export function MainMenu() {
   const { path } = useLocation();
   const t = useI18n();
   const [language, setLanguage] = useState<string>(() =>
@@ -46,6 +46,13 @@ export function Footer() {
 
   return (
     <nav class="bottom-nav">
+      <a class={`${getClassName("/home")} menu-home-link`} href={"/home"}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M3 10.5 12 3l9 7.5" />
+          <path d="M5 9v12h14V9M9 21v-7h6v7" />
+        </svg>
+        <span data-i18n="nav.home">Home</span>
+      </a>
       <a class={getClassName("/")} href={"/"}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
           <rect x="3" y="3" width="8" height="8" rx="1.5" />

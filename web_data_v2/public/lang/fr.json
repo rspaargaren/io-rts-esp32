@@ -1,6 +1,7 @@
 {
   "page.title": "io-control",
   "header.title": "io-control",
+  "nav.home": "Accueil",
   "nav.devices": "Appareils",
   "nav.help": "Aide",
   "nav.settings": "Parametres",
