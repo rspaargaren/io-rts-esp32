@@ -691,6 +691,10 @@ main::-webkit-scrollbar {
     border-color 0.25s;
 }
 
+.menu-pickers {
+  display: none;
+}
+
 .nav-btn {
   flex: 1;
   background: none;
@@ -730,6 +734,70 @@ main::-webkit-scrollbar {
   height: 2px;
   background: var(--amber);
   border-radius: 0 0 2px 2px;
+}
+
+@media (min-width: 900px) {
+  #app,
+  .app {
+    width: 600px;
+    max-width: calc(100vw - 220px);
+    margin-left: calc(50vw - 190px);
+    margin-right: 0;
+  }
+
+  .app-header .header-right {
+    display: none;
+  }
+
+  main {
+    padding-bottom: 10px;
+  }
+
+  .bottom-nav {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    transform: none;
+    width: 220px;
+    max-width: 220px;
+    height: 100dvh;
+    border-top: none;
+    border-right: 1px solid var(--border);
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .nav-btn {
+    flex: 0 0 62px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 24px;
+    font-size: 13px;
+  }
+
+  .nav-btn.active::before {
+    top: 25%;
+    bottom: 25%;
+    left: 0;
+    right: auto;
+    width: 3px;
+    height: auto;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .menu-pickers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+    padding: 16px 24px 20px;
+  }
+
+  .menu-pickers .hdr-btn {
+    width: 100%;
+  }
 }
 
 .log-toolbar {
